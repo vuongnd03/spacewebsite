@@ -1,0 +1,483 @@
+.title{
+    margin-top: 100px;
+    color: rgb(59, 59, 128);
+    text-align: center;
+}
+.title h1{
+    font-size: 35px;
+    margin-bottom: 0;
+}
+.title h2{
+    margin-top: 5px;
+}
+.khainiem p{
+    font-size: 18px;
+    line-height: 1.4;
+    color: #333;
+    margin-top: 20px;
+    text-align: center;
+     /* Thụt vào 2 bên lề */
+    margin-left: 80px;
+    margin-right: 80px;
+
+    text-align: justify; /* căn đều hai bên */
+    text-indent: 30px;   /* thụt đầu dòng đoạn văn */
+}
+/* Container chia 2 cột: trái là text, phải là ảnh */
+.container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  padding: 40px;
+  background: #f8faff;
+}
+
+/* Text bên trái */
+.content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-left: 90px;
+}
+
+/* Ảnh bên phải */
+.imageRPA {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.imageRPA img {
+  max-width: 80%; /* ảnh nhỏ gọn */
+  height: auto;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+.icon {
+  background: none;       /* ❌ Xóa nền */
+  border: none;           /* ❌ Xóa viền */
+  border-radius: 0;       /* ❌ Không bo tròn */
+  padding: 0;             /* ❌ Không tạo khoảng bao */
+  color: #2a9d8f;         /* ✅ Màu icon */
+  font-size: 2.8rem;      /* ✅ To rõ */
+  margin-right: 14px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+/* Tiêu đề */
+.content h2 {
+  font-size: 20px;
+  color: #333;
+  display: flex;
+  align-items: center;
+  animation: slideUp 0.6s ease forwards;
+  opacity: 0;
+}
+
+/* Tạo hiệu ứng chạy từ mục đầu tới mục cuối */
+.content h2:nth-child(1) { animation-delay: 0s; }
+.content h2:nth-child(2) { animation-delay: 0.3s; }
+.content h2:nth-child(3) { animation-delay: 0.6s; }
+.content h2:nth-child(4) { animation-delay: 0.9s; }
+.content h2:nth-child(5) { animation-delay: 1.2s; }
+.content h2:nth-child(6) { animation-delay: 1.5s; }
+
+@keyframes slideUp {
+  from {
+    transform: translateY(30px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Responsive cho mobile */
+@media (max-width: 768px) {
+  .container {
+    flex-direction: column;
+    text-align: left;
+  }
+
+  .imageRPA img {
+    max-width: 100%;
+    margin-top: 20px;
+  }
+}
+/* Container chính */
+.solutionsContainer {
+  width: 100%;
+  padding: 60px 20px;
+  background-color: #f8f9fa; /* Màu nền xám nhạt */
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Tiêu đề chính */
+.mainTitle {
+  text-align: center;
+  font-size: 36px;
+  font-weight: 800;
+  color: #0d2352;
+  margin-bottom: 48px;
+  line-height: 1.4;
+}
+
+/* Lưới chứa các card */
+.solutionsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* Mặc định 3 cột */
+  gap: 28px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Kiểu dáng cho mỗi card */
+.solutionCard {
+  background-color: #ffffff;
+  border-radius: 16px;
+  /* Viền sẽ lấy màu từ biến --card-accent-color được truyền từ JSX */
+  border: 2px solid var(--card-accent-color);
+  overflow: hidden; /* Rất quan trọng: để bo góc hoạt động đúng */
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.solutionCard:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 30px rgba(0, 30, 80, 0.1);
+}
+
+/* Phần tag ngành nghề (phần có màu) */
+.industryTag {
+  /* Nền cũng sẽ lấy màu từ biến */
+  background-color: var(--card-accent-color);
+  padding: 12px 20px;
+}
+
+.industryTag h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* Phần nội dung mô tả bên dưới */
+.cardContent {
+  padding: 20px;
+  flex-grow: 1; /* Giúp các card có chiều cao bằng nhau */
+}
+
+.cardContent p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.7;
+  color: #495057;
+}
+
+/* CSS Responsive */
+@media (max-width: 992px) {
+  .solutionsGrid {
+    grid-template-columns: repeat(2, 1fr); /* 2 cột trên tablet */
+  }
+}
+
+@media (max-width: 600px) {
+  .mainTitle {
+    font-size: 28px;
+  }
+  .solutionsGrid {
+    grid-template-columns: 1fr; /* 1 cột trên mobile */
+  }
+}
+
+/* --- Reset toàn cục để tránh tràn --- */
+html, body {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  overflow-x: hidden; /* ✅ không cho cuộn ngang */
+}
+
+*, *::before, *::after {
+  box-sizing: inherit;
+}
+
+
+
+
+/* --- Container tổng --- */
+.container2 {
+  width: 100%;
+  max-width: 1600px;            /* ✅ Cho phép video và text rộng hơn */
+  margin: 0 auto;
+  padding: 50px 30px;
+  background-color: #f9fbfd;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+  overflow-x: hidden;
+}
+
+/* --- Tiêu đề chính --- */
+.titleLogistic {
+  text-align: center;
+}
+
+.titleLogistic h2 {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: #1d3557;
+  margin-bottom: 20px;
+  line-height: 1.2;
+}
+
+/* --- Bố cục 2 cột chính --- */
+.contentWrapper {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;   /* ✅ Video to hơn text */
+  gap: 40px;
+  width: 100%;
+  align-items: start;
+}
+
+/* ----- Video bên trái ----- */
+.videoContainer {
+  width: 100%;
+  height: 100%;
+}
+
+.videoRPA {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9; /* ✅ Giữ tỷ lệ video chuẩn */
+  border-radius: 16px;
+  object-fit: cover;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  transition: transform 0.4s ease;
+}
+
+.videoRPA:hover {
+  transform: scale(1.02);
+}
+
+/* ----- Text bên phải ----- */
+.textContainer {
+  display: grid;
+  grid-template-columns: 1fr; /* ✅ 1 cột text để chữ to rõ ràng */
+  gap: 14px;
+  width: 100%;
+}
+
+.textContainer h3 {
+  font-size: 1.6rem;      /* ✅ To rõ ràng */
+  font-weight: 600;
+  display: flex;
+  align-items: flex-start;
+  line-height: 1.4;
+  color: #2b2d42;
+  transition: color 0.3s ease;
+  cursor: pointer;
+  margin: 10px;
+}
+.icon {
+  flex-shrink: 0;
+  background: none !important;  /* ❌ Xóa nền nếu bị ảnh hưởng từ CSS cũ */
+  border: none !important;      /* ❌ Xóa viền */
+  border-radius: 0 !important;  /* ❌ Không bo tròn */
+  padding: 0 !important;        /* ❌ Không khoảng bao quanh */
+
+  color: #2a9d8f;              /* ✅ Màu icon mặc định */
+  font-size: 2.8rem;           /* ✅ To rõ ràng (có thể tăng tùy ý) */
+  margin-right: 14px;          /* ✅ Cách chữ vừa đẹp */
+  margin-top: 2px;             /* ✅ Căn chỉnh theo chữ */
+  line-height: 1;
+  display: inline-flex;        /* ✅ Căn icon thẳng hàng với text */
+  align-items: center;
+  justify-content: center;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.textContainer h3:hover {
+  color: #1d3557;
+}
+
+.textContainer h3:hover .icon {
+  color: #e63946;         /* ✅ icon đổi màu khi hover */
+  transform: scale(1.15); /* ✅ icon phóng nhẹ, tạo điểm nhấn */
+}
+
+
+/* ----- Responsive ----- */
+@media (max-width: 1024px) {
+  .contentWrapper {
+    grid-template-columns: 1fr;
+  }
+
+  .videoRPA {
+    aspect-ratio: 16 / 9;
+  }
+
+  .textContainer h3 {
+    text-align: center;
+    justify-content: center;
+  }
+
+  .icon {
+    margin-right: 8px;
+  }
+}
+
+@media (max-width: 600px) {
+  .titleLogistic h2 {
+    font-size: 1.8rem;
+  }
+
+  .textContainer h3 {
+    font-size: 1.1rem;
+  }
+
+  .icon {
+    font-size: 1.3rem;
+  }
+}
+
+
+
+
+.container3 {
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 50px 30px;
+  background-color: #f9fbfd;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+}
+
+.titleFinance {
+  text-align: center;
+}
+
+.titleFinance h2 {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: #1d3557;
+  margin-bottom: 20px;
+  line-height: 1.2;
+}
+
+/* --- Bố cục 2 cột (Text trái - Video phải) --- */
+.contentWrapper2 {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr; /* ✅ Text nhỏ hơn một chút */
+  gap: 40px;
+  width: 100%;
+  align-items: start;
+}
+
+/* Text bên trái */
+.textContainer2 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  width: 100%;
+}
+
+.textContainer2 h3 {
+  font-size: 1.6rem;
+  font-weight: 600;
+  display: flex;
+  align-items: flex-start;
+  line-height: 1.4;
+  color: #2b2d42;
+  margin: 10px 0;
+  transition: color 0.3s ease;
+  cursor: pointer;
+}
+
+.textContainer2 h3:hover {
+  color: #1d3557;
+}
+
+/* Icon nguyên bản */
+.icon {
+  flex-shrink: 0;
+  background: none !important;
+  border: none !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  color: #2a9d8f;
+  font-size: 2.8rem;
+  margin-right: 14px;
+  margin-top: 2px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.textContainer2 h3:hover .icon {
+  color: #e63946;
+  transform: scale(1.15);
+}
+
+/* Video bên phải */
+.videoContainer2 {
+  width: 100%;
+  height: 100%;
+}
+
+.videoRPA2 {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-radius: 16px;
+  object-fit: cover;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  transition: transform 0.4s ease;
+}
+
+
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .contentWrapper2 {
+    grid-template-columns: 1fr;
+  }
+
+  .textContainer2 h3 {
+    text-align: center;
+    justify-content: center;
+  }
+
+  .icon {
+    margin-right: 8px;
+  }
+}
+
+@media (max-width: 600px) {
+  .titleFinance h2 {
+    font-size: 1.8rem;
+  }
+
+  .textContainer2 h3 {
+    font-size: 1.1rem;
+  }
+
+  .icon {
+    font-size: 1.3rem;
+  }
+}

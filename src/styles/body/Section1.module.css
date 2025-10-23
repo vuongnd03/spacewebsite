@@ -1,0 +1,131 @@
+.section {
+  text-align: center;
+  padding: 60px 20px;
+  background-color: #fff;
+}
+.divider {
+  width: 950px;
+  height: 5px;
+  margin: 5px auto 20px auto;
+  background: linear-gradient(
+    to right,
+    rgba(231, 111, 0, 0),
+    rgba(231, 111, 0, 1),
+    rgba(231, 111, 0, 0)
+  );
+  border-radius: 2px;
+}
+
+.title {
+  font-size: 24px;
+  font-weight: 700;
+  color: #84ec0d;
+  margin-bottom: 10px;
+}
+/* Divider line đẹp */
+.diviline {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 20px 0;
+  gap: 10px; /* Khoảng cách giữa line và chấm */
+}
+
+/* Line 2 bên, mờ và ngắn */
+.diviline::before,
+.diviline::after {
+  content: '';
+  width: 60px; /* độ dài line ngắn */
+  height: 2px;
+  background: rgba(0, 0, 0, 0.2); /* mờ */
+  border-radius: 1px;
+}
+
+/* 3 chấm tròn giữa */
+.diviline span {
+  display: flex;
+  gap: 6px;
+}
+
+.diviline span div {
+  width: 8px;
+  height: 8px;
+  background-color: #000;
+  border-radius: 50%;
+}
+
+
+/* Cách tạo 3 chấm: left, center, right */
+.diviline span div:nth-child(1),
+.diviline span div:nth-child(2),
+.diviline span div:nth-child(3) {
+  display: inline-block;
+}
+.subtitle {
+  font-size: 16px;
+  color: #555;
+  margin-bottom: 40px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.card {
+  background-color: #fff;
+  border-radius: 10px;
+  box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s ease;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+.imageWrapper {
+  width: 100%;
+  height: 200px;
+  overflow: hidden;
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Ảnh bám sát khung */
+  display: block;
+}
+
+.cardTitle {
+  padding: 15px 10px;
+  font-size: 15px;
+  font-weight: 500;
+  color: #333;
+  background-color: #fff;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+}
+
+@media (max-width: 600px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .imageWrapper {
+    height: 180px;
+  }
+}

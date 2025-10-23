@@ -1,0 +1,350 @@
+
+
+.title h1{
+    margin-top: 180px;
+    text-align: center;
+    font-size: 42px;
+    color: rgb(53, 18, 211);
+}
+.title h2{
+    text-align: center;
+    font-size: 24px;
+    color: #333333;
+}
+.title p{
+    text-align: center;
+    font-size: 16px;
+    color: #555555;
+    margin-top: 20px;
+    margin-bottom: 0;
+}
+.container {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  text-align: center;
+  
+}
+
+.backgroundVideo {
+  position: absolute;
+  border-radius: 20px;
+  top: 0;
+  left: 0;
+  justify-items: center;
+  position: relative;
+  width: 50%;
+  height: 500px;
+  object-fit: cover; /* cắt viền đen, video phủ đầy khung */
+  object-position: center; /* canh giữa video */
+  z-index: -1; /* đưa video ra sau nội dung */
+}
+
+.title {
+  position: relative;
+  text-align: center;
+  color: white;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+/* Container grid */
+/* Container grid 2 cột */
+
+/* Container grid 2 cột */
+.containergrid {
+  display: grid;
+  grid-template-columns: repeat(2, auto); /* 2 cột vừa khung */
+  gap: 50px; /* không còn khoảng cách */
+  justify-content: center; /* căn giữa toàn bộ grid */
+  align-items: center;
+  margin-top: -2.5rem;
+
+}
+
+/* Khung vuông cho từng thẻ h2 */
+.titlegrid1 {
+  width: 180px;
+  height: 110px;
+  background-color: #f5eef1;
+  border-radius: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  margin: 0; /* loại bỏ margin để sát nhau */
+  margin-bottom: 1.5rem;
+}
+
+/* Thẻ h2 trong khung */
+.titlegrid1 h2 {
+  font-size: 1.5rem;
+  color: #40d11b;
+  text-align: center;
+  animation: float 2s ease-in-out infinite;
+   margin-bottom: 1.5rem;
+}
+
+/* Keyframes hiệu ứng nhảy nhẹ */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.title2{
+    font-size: 1.7rem;
+    margin-top: -90px;
+    margin-bottom: 90px;
+    text-align: center;
+    font-weight: 600;
+    color: #13153a;
+}
+.issuesGrid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr); /* 6 cột ảo để chia tỉ lệ */
+  gap: 30px 40px;
+  justify-content: center;
+  align-items: start;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+/* Hàng 1: 2 card chiếm 3 cột mỗi card → tổng = 6 cột */
+.issuesGrid > :nth-child(1),
+.issuesGrid > :nth-child(2) {
+  grid-column: span 3;
+}
+
+/* Hàng 2: 3 card chiếm 2 cột mỗi card → tổng = 6 cột */
+.issuesGrid > :nth-child(3),
+.issuesGrid > :nth-child(4),
+.issuesGrid > :nth-child(5) {
+  grid-column: span 2;
+}
+
+.issueCard {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  background: #f9fbff;
+  border-radius: 16px;
+  padding: 25px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  justify-self: center; /* card nằm giữa ô grid */
+}
+
+.issueCard:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+.iconWrapper {
+  background: #eaf1ff;
+  border-radius: 12px;
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.icon {
+  color: #e33b3b;
+  width: 28px;
+  height: 28px;
+}
+
+.textContent h3 {
+  margin: 0;
+  color: #111;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.textContent p {
+  margin-top: 6px;
+  color: #555;
+  font-size: 15px;
+  line-height: 1.6;
+}
+/* --- CSS CHO PHẦN LỜI GIẢI TOÀN DIỆN --- */
+
+
+/* Vùng chứa chính của cả khu vực */
+.featuresSection {
+  padding: 60px 0;
+  width: 100%;
+}
+
+/* Lưới hiển thị các card tính năng */
+.featuresGrid {
+  display: grid;
+  /* Tạo ra một lưới gồm 3 cột bằng nhau */
+  grid-template-columns: repeat(3, 1fr);
+  /* Tạo 2 hàng tự động theo nội dung */
+  grid-auto-rows: minmax(240px, auto); /* Đặt chiều cao tối thiểu cho hàng */
+  gap: 24px; /* Khoảng cách giữa các card */
+  margin-top: 32px;
+}
+
+/* Style cho mỗi card tính năng (giữ nguyên) */
+.featureCard {
+  background-color: #e6e1e1d5;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 8px 24px rgba(0, 30, 80, 0.06);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.featureCard:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 30px rgba(0, 30, 80, 0.12);
+}
+
+/* --- PHẦN QUAN TRỌNG NHẤT --- */
+/* Chọn card ĐẦU TIÊN và cho nó chiếm 2 hàng */
+.featureCard:first-child {
+  grid-row: span 2; /* Hoặc có thể viết: grid-row: 1 / 3; */
+  justify-content: center; /* Căn giữa nội dung trong card cao này */
+}
+
+/* Style cho hình ảnh bên trong card (giữ nguyên) */
+.featureImage {
+  height: 120px;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  margin-bottom: 20px;
+}
+
+/* Style cho tiêu đề của card (giữ nguyên) */
+.featureTitle {
+  font-size: 17px;
+  font-weight: 600;
+  color: #0d2352;
+  line-height: 1.5;
+  margin: 0;
+  flex-grow: 1; 
+  display: flex;
+  align-items: center;
+}
+
+/* Responsive cho màn hình nhỏ hơn */
+@media (max-width: 992px) {
+  .featuresGrid {
+    /* Chuyển thành lưới 2 cột */
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  /* Trên màn hình tablet, cho card đầu tiên chỉ chiếm 1 cột */
+  .featureCard:first-child {
+    grid-row: auto; /* Reset lại */
+    grid-column: span 2; /* Cho nó chiếm hết chiều rộng 2 cột */
+  }
+}
+
+@media (max-width: 600px) {
+  .featuresGrid {
+    /* Chuyển thành lưới 1 cột */
+    grid-template-columns: 1fr;
+  }
+  .featureCard:first-child {
+    grid-column: auto; /* Reset lại */
+  }
+}
+
+/* Container chính */
+.solutionsContainer {
+  width: 100%;
+  padding: 60px 20px;
+  background-color: #f8f9fa; /* Màu nền xám nhạt */
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Tiêu đề chính */
+.mainTitle {
+  text-align: center;
+  font-size: 36px;
+  font-weight: 800;
+  color: #0d2352;
+  margin-bottom: 48px;
+  line-height: 1.4;
+}
+
+/* Lưới chứa các card */
+.solutionsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* Mặc định 3 cột */
+  gap: 28px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Kiểu dáng cho mỗi card */
+.solutionCard {
+  background-color: #ffffff;
+  border-radius: 16px;
+  /* Viền sẽ lấy màu từ biến --card-accent-color được truyền từ JSX */
+  border: 2px solid var(--card-accent-color);
+  overflow: hidden; /* Rất quan trọng: để bo góc hoạt động đúng */
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.solutionCard:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 30px rgba(0, 30, 80, 0.1);
+}
+
+/* Phần tag ngành nghề (phần có màu) */
+.industryTag {
+  /* Nền cũng sẽ lấy màu từ biến */
+  background-color: var(--card-accent-color);
+  padding: 12px 20px;
+}
+
+.industryTag h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* Phần nội dung mô tả bên dưới */
+.cardContent {
+  padding: 20px;
+  flex-grow: 1; /* Giúp các card có chiều cao bằng nhau */
+}
+
+.cardContent p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.7;
+  color: #495057;
+}
+
+/* CSS Responsive */
+@media (max-width: 992px) {
+  .solutionsGrid {
+    grid-template-columns: repeat(2, 1fr); /* 2 cột trên tablet */
+  }
+}
+
+@media (max-width: 600px) {
+  .mainTitle {
+    font-size: 28px;
+  }
+  .solutionsGrid {
+    grid-template-columns: 1fr; /* 1 cột trên mobile */
+  }
+}

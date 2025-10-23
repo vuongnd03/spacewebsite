@@ -1,0 +1,186 @@
+/* --- SECTION CHÍNH --- */
+.section {
+  position: relative;
+  text-align: center;
+  padding: 80px 20px;
+  overflow: hidden;
+  background: linear-gradient(135deg, #f8fbff, #e0f7fa, #ffffff);
+  background-size: 400% 400%;
+  animation: gradientMove 18s ease infinite;
+}
+
+/* Hiệu ứng nền chuyển động */
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* --- PARTICLES --- */
+.particles {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* --- TIÊU ĐỀ --- */
+.title {
+  position: relative;
+  z-index: 2;
+  font-size: 30px;
+  font-weight: 700;
+  color: #2e2753;
+  margin-bottom: 10px;
+  margin-top: -38px;
+  letter-spacing: 1px;
+}
+
+/* --- GẠCH CHIA --- */
+.diviline {
+  position: relative;
+  width: 180px;
+  height: 4px;
+  margin: 0 auto 30px;
+  background: linear-gradient(to right, transparent, #3b82f6, transparent);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.diviline::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -50%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(to right, transparent, rgba(59,130,246,0.8), transparent);
+  animation: shimmer 2s infinite linear;
+}
+
+@keyframes shimmer {
+  0% { left: -50%; }
+  100% { left: 150%; }
+}
+
+/* --- PHỤ ĐỀ --- */
+.subtitle {
+  position: relative;
+  z-index: 2;
+  font-size: 20px;
+  color: #4b5563;
+  margin-top: 12px;
+  font-weight: 400;
+}
+
+/* --- LƯỚI CARD --- */
+.grid {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  gap: 30px; /* ✅ Tăng khoảng cách giữa các grid */
+  margin-top: 60px;
+  flex-wrap: wrap;
+}
+
+/* --- CARD --- */
+.card {
+  position: relative;
+  width: 380px; /* ✅ Tăng chiều rộng card */
+  height: 280px; /* ✅ Tăng chiều cao để cân đối */
+  cursor: pointer;
+  overflow: hidden;
+  border-radius: 12px; /* ✅ Giảm bo góc */
+  box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+  backdrop-filter: blur(4px);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+}
+
+/* --- ẢNH TRONG CARD --- */
+.imageWrapper {
+  position: relative;
+  width: 100%;
+  height: 80%;
+  overflow: hidden;
+  border-radius: 12px 12px 0 0; /* ✅ Giảm bo góc phần trên */
+}
+
+.imageWrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: absolute;
+  top: 0;
+  left: 0;
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.imageFront {
+  opacity: 1;
+  z-index: 2;
+}
+
+.imageBack {
+  opacity: 0;
+  z-index: 1;
+  transform: scale(1.05);
+}
+
+.card:hover .imageFront {
+  opacity: 0;
+  transform: scale(1.1);
+}
+
+.card:hover .imageBack {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* --- TIÊU ĐỀ TRONG CARD --- */
+.cardTitle {
+  height: 20%;
+  margin: 0;
+  padding: 12px;
+  font-weight: 600;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255,255,255,0.85);
+  color: #1e293b;
+  backdrop-filter: blur(5px);
+  text-align: center;
+}
+
+/* --- HIỆU ỨNG ÁNH SÁNG --- */
+.card::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(120deg,
+    rgba(255,255,255,0) 0%,
+    rgba(255,255,255,0.25) 50%,
+    rgba(255,255,255,0) 100%);
+  transform: rotate(25deg) translateX(-100%);
+  pointer-events: none;
+  transition: transform 0.8s ease;
+  border-radius: 12px; /* ✅ Giảm bo góc ánh sáng */
+}
+
+.card:hover::after {
+  transform: rotate(25deg) translateX(100%);
+}
